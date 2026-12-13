@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db/client'
-import { concepts, favorites } from '@/lib/db/schema'
+import { favorites } from '@/lib/db/schema'
 import { eq, and } from 'drizzle-orm'
 
 // GET /api/user/favorites — list user's favorite concept slugs
