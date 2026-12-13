@@ -8,7 +8,7 @@ Take a GitHub issue all the way to a merge-ready PR: research → implement → 
 iteratively resolve every review comment and wait for CI to go green. **Stops one click short
 of merging** — the human owns the final merge.
 
-Repo: `owner: home-lab-enterpises`, `repo: concept-mesh`. This skill is scoped to that repo.
+Repo: `owner: gkesaev`, `repo: concept-mesh`. This skill is scoped to that repo.
 
 ## Input
 
@@ -16,8 +16,8 @@ The user passes one of:
 
 - An issue number: `/ship 17`
 - A PR number to resume on: `/ship pr/45`
-- A full issue URL: `/ship https://github.com/home-lab-enterpises/concept-mesh/issues/17`
-- A full PR URL: `/ship https://github.com/home-lab-enterpises/concept-mesh/pull/45`
+- A full issue URL: `/ship https://github.com/gkesaev/concept-mesh/issues/17`
+- A full PR URL: `/ship https://github.com/gkesaev/concept-mesh/pull/45`
 
 Parsing:
 
@@ -26,7 +26,7 @@ Parsing:
 - A bare number (e.g. `/ship 17`) is **always** an issue number, never a PR — even if a PR
   with that number exists. Target a PR explicitly via `pr/<n>` or a `/pull/<n>` URL.
 - Reject any URL whose host is not `github.com` or whose path is not
-  `home-lab-enterpises/concept-mesh` → reply with a one-line message and stop.
+  `gkesaev/concept-mesh` → reply with a one-line message and stop.
 
 If no argument is given, ask which issue or PR to ship.
 
