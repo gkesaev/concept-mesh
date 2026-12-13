@@ -222,3 +222,7 @@ The repo is set up for development with Claude Code. `/ship <issue#>` in
 | `/review-pr` | before merging any PR |
 | `/review-perf` | after canvas / layout / store changes |
 | `/review-a11y` | after UI component changes |
+
+## License
+
+[MIT](LICENSE)
