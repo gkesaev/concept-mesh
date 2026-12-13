@@ -3,6 +3,7 @@
 import { useSession } from 'next-auth/react'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
 export default function SettingsPage() {
   const { data: session, status } = useSession()
@@ -82,9 +83,9 @@ export default function SettingsPage() {
       <div className="max-w-xl mx-auto px-4 py-12">
         <div className="flex items-center justify-between mb-8">
           <h1 className="text-2xl font-bold text-white">Settings</h1>
-          <a href="/" className="text-sm text-white/50 hover:text-white transition-colors">
+          <Link href="/" className="text-sm text-white/50 hover:text-white transition-colors">
             Back to mesh
-          </a>
+          </Link>
         </div>
 
         {/* API Key Section */}
