@@ -90,7 +90,7 @@ Same experience, optimized for touch:
 - Force-directed layout runs in a Web Worker (no UI jank)
 - All dependencies are MIT/ISC/Apache-2.0 licensed (commercially viable)
 - PostgreSQL with pgvector for semantic search
-- Next.js 15 with App Router for the full-stack framework
+- Next.js 16 with App Router for the full-stack framework
 
 ## What This Is NOT
 

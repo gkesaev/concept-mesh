@@ -7,7 +7,7 @@ description: Cheat-sheet mapping common GitHub tasks to the exact MCP tool + arg
 Quick reference for working with GitHub in this repo. **Cloud/web sessions have NO `gh` CLI** —
 use the `mcp__github__*` tools for every GitHub action.
 
-Repo: `owner: home-lab-enterpises`, `repo: concept-mesh` (the only allowed repo).
+Repo: `owner: gkesaev`, `repo: concept-mesh` (the only allowed repo).
 
 ## Read a PR
 
