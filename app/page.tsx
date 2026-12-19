@@ -2,15 +2,16 @@ import { MeshCanvas } from '@/components/canvas/MeshCanvas'
 import { ConceptModal } from '@/components/concept/ConceptModal'
 import { SerendipityBanner } from '@/components/serendipity/SerendipityBanner'
 import { UserMenu } from '@/components/auth/UserMenu'
+import { queryMeshData } from '@/lib/db/mesh-query'
 import type { MeshData } from '@/types/concept'
 
+export const dynamic = 'force-dynamic'
+
 async function getMeshData(): Promise<MeshData> {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'
   try {
-    const res = await fetch(`${baseUrl}/api/mesh`, { cache: 'no-store' })
-    if (!res.ok) throw new Error('Failed to fetch mesh data')
-    return res.json()
-  } catch {
+    return await queryMeshData()
+  } catch (error) {
+    console.error('SSR getMeshData error:', error)
     // Return empty mesh if DB isn't ready yet
     return { concepts: [], edges: [], positions: [] }
   }

@@ -9,6 +9,8 @@ import type { ConceptCard } from '@/types/concept'
 const LOAD_TIMEOUT_MS = 10000
 const MIN_RESIZE_HEIGHT = 260
 const MAX_RESIZE_HEIGHT = 1000
+// Public /embed/[cardId] route is planned in #21; keep hidden from public users until shipped
+const ENABLE_CARD_EMBED = process.env.NEXT_PUBLIC_ENABLE_CARD_EMBED === 'true'
 
 export interface CardViewerProps {
   card: ConceptCard
@@ -113,15 +115,17 @@ function CardViewerFrame({ card, theme, className, onRetry }: CardViewerFramePro
       style={fullscreen ? { background: themeVars['--cm-bg'] } : undefined}
     >
       <div className="mb-2 flex items-center justify-end gap-2">
-        <button
-          type="button"
-          onClick={() => setShowEmbed(v => !v)}
-          aria-expanded={showEmbed}
-          aria-label="Show iframe embed code"
-          className={controlClass}
-        >
-          {showEmbed ? 'Hide embed' : 'Embed this'}
-        </button>
+        {ENABLE_CARD_EMBED && (
+          <button
+            type="button"
+            onClick={() => setShowEmbed(v => !v)}
+            aria-expanded={showEmbed}
+            aria-label="Show iframe embed code"
+            className={controlClass}
+          >
+            {showEmbed ? 'Hide embed' : 'Embed this'}
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setFullscreen(f => !f)}
@@ -133,7 +137,7 @@ function CardViewerFrame({ card, theme, className, onRetry }: CardViewerFramePro
         </button>
       </div>
 
-      {showEmbed && (
+      {ENABLE_CARD_EMBED && showEmbed && (
         <CardEmbedPanel card={card} theme={theme} onClose={() => setShowEmbed(false)} />
       )}
 

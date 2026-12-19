@@ -1,13 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/lib/db/client'
-import { concepts, conceptCards } from '@/lib/db/schema'
 import { and, desc, eq } from 'drizzle-orm'
+import { requireAuth } from '@/lib/api/auth'
+import { readBoundedJson } from '@/lib/api/body'
+import { isValidSlug, validateUpdateConcept } from '@/lib/api/validation'
+import { db } from '@/lib/db/client'
+import { CONCEPT_PUBLIC_COLUMNS } from '@/lib/db/mesh-query'
+import { conceptCards, concepts } from '@/lib/db/schema'
 
 type Params = { params: Promise<{ id: string }> }
 
-// GET /api/concepts/[id] — concept plus its best published card
+// GET /api/concepts/[id] — public concept detail plus its best published card
 export async function GET(_req: NextRequest, { params }: Params) {
   const { id } = await params
+  if (!isValidSlug(id)) {
+    return NextResponse.json({ error: 'Invalid concept slug', code: 'INVALID_INPUT' }, { status: 400 })
+  }
+
   try {
     const concept = await db.query.concepts.findFirst({
       where: (c, { eq }) => eq(c.slug, id),
@@ -44,23 +52,33 @@ export async function GET(_req: NextRequest, { params }: Params) {
   }
 }
 
-// PUT /api/concepts/[id]
+// PUT /api/concepts/[id] — update concept (authenticated)
 export async function PUT(req: NextRequest, { params }: Params) {
-  const { id } = await params
-  try {
-    const body = await req.json()
-    const { title, domain, description } = body
+  const authResult = await requireAuth()
+  if (!authResult.ok) return authResult.response
 
+  const { id } = await params
+  if (!isValidSlug(id)) {
+    return NextResponse.json({ error: 'Invalid concept slug', code: 'INVALID_INPUT' }, { status: 400 })
+  }
+
+  const bodyResult = await readBoundedJson(req)
+  if (!bodyResult.ok) return bodyResult.response
+
+  const validated = validateUpdateConcept(bodyResult.body)
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error, code: 'INVALID_INPUT' }, { status: 400 })
+  }
+
+  try {
     const [updated] = await db
       .update(concepts)
       .set({
-        ...(title && { title }),
-        ...(domain && { domain }),
-        ...(description && { description }),
+        ...validated.data,
         updatedAt: new Date(),
       })
       .where(eq(concepts.slug, id))
-      .returning()
+      .returning(CONCEPT_PUBLIC_COLUMNS)
 
     if (!updated) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 })
@@ -73,9 +91,16 @@ export async function PUT(req: NextRequest, { params }: Params) {
   }
 }
 
-// DELETE /api/concepts/[id]
+// DELETE /api/concepts/[id] — delete concept (authenticated)
 export async function DELETE(_req: NextRequest, { params }: Params) {
+  const authResult = await requireAuth()
+  if (!authResult.ok) return authResult.response
+
   const { id } = await params
+  if (!isValidSlug(id)) {
+    return NextResponse.json({ error: 'Invalid concept slug', code: 'INVALID_INPUT' }, { status: 400 })
+  }
+
   try {
     const deleted = await db
       .delete(concepts)
