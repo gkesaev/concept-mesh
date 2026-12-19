@@ -134,11 +134,12 @@ lib/
 │   ├── {session-key,session-cookie}.ts  # AES-256-GCM HttpOnly session cookie key storage
 │   ├── resolve-provider.ts       # server-side provider + credential resolution
 │   └── client.ts                 # legacy Anthropic client + DB key fallback helper
+├── api/{auth,body,rate-limit,validation}.ts  # route auth guard, bounded JSON reader, rate limiter, input validators
 ├── auth.ts, auth.config.ts       # NextAuth config
 ├── cards/theme.ts                # card theme CSS vars, injector, embed snippet builder
 ├── cards/{validate,static-checks,screenshot,browser,validate-types}.ts  # Playwright card validation
 ├── crypto.ts                     # encrypt/decrypt legacy DB user API keys
-├── db/{client,schema,seed}.ts    # Drizzle client, schema, seed
+├── db/{client,schema,seed,mesh-query}.ts  # Drizzle client, schema, seed, shared SSR/API mesh query
 ├── db/migrations/                # checked-in SQL migrations + meta
 ├── db/seed-cards/*.html          # reference seed card HTML
 └── graph/layout.ts               # d3-force config
