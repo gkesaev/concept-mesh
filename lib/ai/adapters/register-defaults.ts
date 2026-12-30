@@ -1,8 +1,9 @@
 import { anthropicAdapter } from '@/lib/ai/adapters/anthropic'
+import { openaiAdapter } from '@/lib/ai/adapters/openai'
 import { hasProvider, registerProvider } from '@/lib/ai/adapters/registry'
 import { assertServerOnly, type ProviderAdapter } from '@/lib/ai/adapters/types'
 
-const DEFAULT_ADAPTERS: readonly ProviderAdapter[] = [anthropicAdapter]
+const DEFAULT_ADAPTERS: readonly ProviderAdapter[] = [anthropicAdapter, openaiAdapter]
 
 /**
  * Ensures all built-in provider adapters are registered in the server registry.
